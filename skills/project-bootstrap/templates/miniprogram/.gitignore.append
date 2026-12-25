@@ -1,0 +1,6 @@
+
+# WeChat Mini-Program
+unpackage/
+dist/
+miniprogram_npm/
+private.*.key

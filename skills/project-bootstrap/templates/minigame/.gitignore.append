@@ -1,0 +1,8 @@
+
+# Cocos Creator & Mini-Game
+library/
+local/
+profiles/
+build/
+.env.wx.local
+private.*.key

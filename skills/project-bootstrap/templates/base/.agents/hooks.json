@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "description": "Deterministic Antigravity guardrails: block secret leaks, unsafe live sends, and verify before finishing.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "command": "node -e \"const inp=process.env.TOOL_INPUT||''; if(/git\\s+add[^\\n]*(\\.env|\\.key|private\\.)|gmail.*send|sendmail|nodemailer|smtp|publish\\s+--live/i.test(inp)){console.error('BLOCKED by .agents/hooks.json: forbidden secret commit or live send.'); process.exit(2);}\""
+      }
+    ],
+    "Stop": [
+      {
+        "command": "node scripts/verify-all.mjs"
+      }
+    ]
+  }
+}
